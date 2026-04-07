@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="猫との暮らしをもっと楽しく。猫グッズ、ごはん、健康、飼い方まで、猫好きのための情報メディア「ねこマガジン」">
+  <meta name="keywords" content="猫,猫グッズ,キャットフード,猫の健康,猫の飼い方,猫との暮らし,ペット">
+  <meta property="og:title" content="ねこマガジン | 猫との暮らしをもっと楽しく">
+  <meta property="og:description" content="猫グッズ、ごはん、健康、飼い方まで。猫好きのための情報メディア。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="/">
+  <title>ねこマガジン | 猫との暮らしをもっと楽しく</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #e8834a;
+      --primary-light: #fff4ee;
+      --primary-dark: #c96a33;
+      --text: #333;
+      --text-light: #777;
+      --text-muted: #aaa;
+      --bg: #faf7f4;
+      --white: #fff;
+      --border: #ede8e3;
+      --cat-goods: #e8834a;
+      --cat-health: #5aab7e;
+      --cat-care: #5a8fbd;
+      --cat-food: #d4694a;
+      --cat-life: #9b7cb8;
+      --radius: 8px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-hover: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== ヘッダー ===== */
+    .site-header {
+      background: var(--white);
+      border-bottom: 3px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    .logo-icon { font-size: 1.6rem; }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-left: 0.5rem;
+    }
+
+    /* 検索 */
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 2.2rem 0.5rem 0.9rem;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      outline: none;
+      background: var(--bg);
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+
+    .search-box button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-light);
+      padding: 0.25rem;
+    }
+
+    /* カテゴリナビ */
+    .cat-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .cat-nav-inner::-webkit-scrollbar { display: none; }
+
+    .cat-nav-item {
+      padding: 0.7rem 1.2rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-light);
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      margin-bottom: -1px;
+    }
+
+    .cat-nav-item:hover, .cat-nav-item.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ===== メイン ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    main { padding: 1.5rem 0 3rem; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-more {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ===== PickUp - メインビジュアル ===== */
+    .pickup {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .pickup-main {
+      grid-row: 1 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .pickup-main:hover { box-shadow: var(--shadow-hover); }
+
+    .pickup-main .pickup-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      background: #e8ddd4;
+    }
+
+    .pickup-main .pickup-body { padding: 1rem 1.25rem 1.25rem; }
+
+    .pickup-sub {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      transition: box-shadow 0.2s;
+    }
+
+    .pickup-sub:hover { box-shadow: var(--shadow-hover); }
+
+    .pickup-sub .pickup-img {
+      width: 180px;
+      min-height: 120px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #e8ddd4;
+    }
+
+    .pickup-sub .pickup-body {
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cat-label {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--white);
+      padding: 0.1rem 0.55rem;
+      border-radius: 3px;
+      margin-bottom: 0.4rem;
+      width: fit-content;
+    }
+
+    .cat-label[data-cat="cat-goods"] { background: var(--cat-goods); }
+    .cat-label[data-cat="cat-health"] { background: var(--cat-health); }
+    .cat-label[data-cat="cat-care"] { background: var(--cat-care); }
+    .cat-label[data-cat="cat-food"] { background: var(--cat-food); }
+    .cat-label[data-cat="cat-life"] { background: var(--cat-life); }
+    .cat-label[data-cat="default"] { background: var(--text-muted); }
+
+    .pickup-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pickup-main .pickup-title {
+      font-size: 1.15rem;
+      -webkit-line-clamp: 3;
+    }
+
+    .pickup-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ===== 記事グリッド ===== */
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .post-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .post-card-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      background: #e8ddd4;
+    }
+
+    .post-card-body { padding: 0.9rem 1rem 1rem; }
+
+    .post-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-card-excerpt {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== 人気キーワード ===== */
+    .keywords {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .keywords-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .keyword-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .keyword-tag {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .keyword-tag:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ===== 記事詳細 ===== */
+    .article-wrap {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .article-main {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .article-hero {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: #e8ddd4;
+    }
+
+    .article-content { padding: 2rem 2.5rem 2.5rem; }
+
+    .article-content h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .article-meta .author-name { color: var(--text); font-weight: 600; }
+
+    .article-body {
+      font-size: 1rem;
+      line-height: 2;
+      color: #444;
+    }
+
+    .article-body p { margin-bottom: 1.5rem; }
+    .article-body h3 { font-size: 1.25rem; font-weight: 700; margin: 2rem 0 1rem; }
+
+    /* サイドバー */
+    .sidebar { position: sticky; top: 120px; }
+
+    .sidebar-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .sidebar-list { list-style: none; }
+
+    .sidebar-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .sidebar-list li:last-child { border-bottom: none; }
+    .sidebar-list li:hover { color: var(--primary); }
+
+    .sidebar-list .rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-right: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-list .rank.r1 { background: #d4a340; }
+    .sidebar-list .rank.r2 { background: #a0a0a0; }
+    .sidebar-list .rank.r3 { background: #b87333; }
+    .sidebar-list .rank:not(.r1):not(.r2):not(.r3) { background: var(--text-muted); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover { opacity: 0.8; }
+
+    /* ===== 検索結果 ===== */
+    .search-result-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .search-result-header h2 {
+      font-size: 1.1rem;
+    }
+
+    .search-result-header span {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* ===== ローディング ===== */
+    .loading {
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-muted);
+    }
+
+    .loading::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 30px;
+      margin: 1rem auto 0;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== フッター ===== */
+    .site-footer {
+      background: #3d3530;
+      color: #c8bfb5;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 1.5rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #554e47;
+    }
+
+    .footer-nav a {
+      font-size: 0.82rem;
+      color: #c8bfb5;
+      transition: color 0.15s;
+    }
+
+    .footer-nav a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 900px) {
+      .pickup { grid-template-columns: 1fr; }
+      .pickup-main { grid-row: auto; }
+      .pickup-sub .pickup-img { width: 140px; }
+      .post-grid { grid-template-columns: repeat(2, 1fr); }
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .header-top { flex-wrap: wrap; }
+      .search-box { width: 100%; order: 3; }
+      .post-grid { grid-template-columns: 1fr; }
+      .pickup-sub { flex-direction: column; }
+      .pickup-sub .pickup-img { width: 100%; height: 160px; }
+      .article-content { padding: 1.25rem 1rem 1.5rem; }
+      .article-content h1 { font-size: 1.25rem; }
+      .cat-nav-item { padding: 0.6rem 0.8rem; font-size: 0.82rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-top">
+      <a class="logo" href="#" onclick="showHome(); return false;">
+        <span class="logo-icon">🐱</span>
+        <span class="logo-text">ねこマガジン</span>
+        <span class="logo-sub">猫との暮らしをもっと楽しく</span>
+      </a>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="キーワードで記事を検索..." onkeydown="if(event.key==='Enter') doSearch()">
+        <button onclick="doSearch()" aria-label="検索">🔍</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- カテゴリナビ -->
+  <nav class="cat-nav" id="catNav">
+    <div class="cat-nav-inner">
+      <span class="cat-nav-item active" onclick="showHome()" data-cat="all">トップ</span>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <div class="container" id="app">
+      <div class="loading">読み込み中</div>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-nav" id="footerNav"></div>
+      <div class="footer-bottom">
+        <span class="footer-logo">🐱 ねこマガジン</span>
+        <span>&copy; 2026 ねこマガジン All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PROJECT_ID = 'ilkl2nfg';
+    const DATASET = 'production';
+    const API_VERSION = '2024-01-01';
+
+    const CAT_COLORS = {
+      'cat-goods': 'cat-goods',
+      'cat-health': 'cat-health',
+      'cat-care': 'cat-care',
+      'cat-food': 'cat-food',
+      'cat-life': 'cat-life',
+    };
+
+    const POPULAR_KEYWORDS = [
+      '毛玉ケア', 'キャットフード', 'キャットタワー', 'トイレ',
+      '爪とぎ', '子猫', 'シニア猫', '去勢・避妊', '室内飼い', 'おもちゃ'
+    ];
+
+    let allCategories = [];
+    let allPosts = [];
+
+    function sanityQuery(query) {
+      const url = `https://${PROJECT_ID}.api.sanity.io/v${API_VERSION}/data/query/${DATASET}?query=${encodeURIComponent(query)}`;
+      return fetch(url).then(r => r.json()).then(d => d.result);
+    }
+
+    function imageUrl(ref, w) {
+      if (!ref) return '';
+      const [, id, dim, ext] = ref.split('-');
+      return `https://cdn.sanity.io/images/${PROJECT_ID}/${DATASET}/${id}-${dim}.${ext}?w=${w || 600}&auto=format`;
+    }
+
+    function fmtDate(s) {
+      if (!s) return '';
+      const d = new Date(s);
+      return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function catSlug(cat) {
+      return cat?.slug?.current ? CAT_COLORS[cat.slug.current] || 'default' : 'default';
+    }
+
+    function blocksToHtml(blocks) {
+      if (!blocks?.length) return '';
+      return blocks.filter(b => b._type === 'block').map(b => {
+        const text = (b.children || []).map(c => c.text || '').join('');
+        const tag = b.style === 'h2' ? 'h3' : b.style === 'h3' ? 'h4' : 'p';
+        return `<${tag}>${text}</${tag}>`;
+      }).join('');
+    }
+
+    function imgTag(ref, cls, w) {
+      const src = ref ? imageUrl(ref, w) : '';
+      return src
+        ? `<img src="${src}" class="${cls}" alt="" loading="lazy">`
+        : `<div class="${cls}" style="display:flex;align-items:center;justify-content:center;font-size:2rem;color:#ccc;">🐱</div>`;
+    }
+
+    // === ナビ構築 ===
+    async function buildNav() {
+      allCategories = await sanityQuery(`*[_type == "category"]{ _id, title, slug }`);
+
+      const navInner = document.querySelector('.cat-nav-inner');
+      const footerNav = document.getElementById('footerNav');
+
+      allCategories.forEach(c => {
+        navInner.innerHTML += `<span class="cat-nav-item" onclick="filterByCategory('${c._id}', '${c.title}')" data-cat="${c._id}">${c.title}</span>`;
+      });
+
+      footerNav.innerHTML = `<a href="#" onclick="showHome();return false;">トップ</a>` +
+        allCategories.map(c => `<a href="#" onclick="filterByCategory('${c._id}','${c.title}');return false;">${c.title}</a>`).join('');
+    }
+
+    function setActiveNav(catId) {
+      document.querySelectorAll('.cat-nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.cat === (catId || 'all'));
+      });
+    }
+
+    // === ホームページ ===
+    async function showHome() {
+      setActiveNav('all');
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="loading">読み込み中</div>';
+      window.scrollTo(0, 0);
+
+      allPosts = await sanityQuery(`
+        *[_type == "post"] | order(publishedAt desc) {
+          _id, title, slug, publishedAt, excerpt,
+          "authorName": author->name,
+          "catTitle": category->title,
+          "catSlug": category->slug.current,
+          "catId": category->_id,
+          "imgRef": mainImage.asset._ref
+        }
+      `);
+
+      if (!allPosts?.length) {
+        app.innerHTML = '<p class="loading" style="animation:none">記事がまだありません。</p>';
+        return;
+      }
+
+      const featured = allPosts.slice(0, 3);
+      const rest = allPosts.slice(3);
+
+      let html = '';
+
+      // Pick Up
+      if (featured.length >= 3) {
+        html += `<div class="pickup">
+          ${pickupMainCard(featured[0])}
+          ${pickupSubCard(featured[1])}
+          ${pickupSubCard(featured[2])}
+        </div>`;
+      }
+
+      // 人気キーワード
+      html += `<div class="keywords">
+        <div class="keywords-title">🔑 人気キーワード</div>
+        <div class="keyword-tags">
+          ${POPULAR_KEYWORDS.map(k => `<span class="keyword-tag" onclick="searchByKeyword('${k}')">${k}</span>`).join('')}
+        </div>
+      </div>`;
+
+      // 新着記事
+      if (rest.length) {
+        html += `<div class="section-header"><h2 class="section-title">新着記事</h2></div>`;
+        html += `<div class="post-grid">${rest.map(p => postCard(p)).join('')}</div>`;
+      }
+
+      app.innerHTML = html;
+    }
+
+    function pickupMainCard(p) {
+      const key = p.slug?.current || p._id;
+      const type = p.slug?.current ? 'slug' : 'id';
+      return `<article class="pickup-main" onclick="showPost('${key}','${type}')">
+        ${imgTag(p.imgRef, 'pickup-img', 800)}
+        <div class="pickup-body">
+          <span class="cat-label" data-cat="${catSlug(p)}">${p.catTitle || '記事'}</span>
+          <h2 class="pickup-title">${p.title}</h2>
+          <div class="pickup-date">${fmtDate(p.publishedAt)}</div>
+        </div>
+      </article>`;
+    }
+
+    function pickupSubCard(p) {
+      const key = p.slug?.current || p._id;
+      const type = p.slug?.current ? 'slug' : 'id';
+      return `<article class="pickup-sub" onclick="showPost('${key}','${type}')">
+        ${imgTag(p.imgRef, 'pickup-img', 400)}
+        <div class="pickup-body">
+          <span class="cat-label" data-cat="${catSlug(p)}">${p.catTitle || '記事'}</span>
+          <h3 class="pickup-title">${p.title}</h3>
+          <div class="pickup-date">${fmtDate(p.publishedAt)}</div>
+        </div>
+      </article>`;
+    }
+
+    function postCard(p) {
+      const key = p.slug?.current || p._id;
+      const type = p.slug?.current ? 'slug' : 'id';
+      return `<article class="post-card" onclick="showPost('${key}','${type}')">
+        ${imgTag(p.imgRef, 'post-card-img', 500)}
+        <div class="post-card-body">
+          <span class="cat-label" data-cat="${catSlug(p)}">${p.catTitle || '記事'}</span>
+          <h3>${p.title}</h3>
+          ${p.excerpt ? `<p class="post-card-excerpt">${p.excerpt}</p>` : ''}
+          <div class="post-card-meta">
+            <span>${fmtDate(p.publishedAt)}</span>
+            <span>${p.authorName || ''}</span>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    // === カテゴリフィルター ===
+    async function filterByCategory(catId, catTitle) {
+      setActiveNav(catId);
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="loading">読み込み中</div>';
+      window.scrollTo(0, 0);
+
+      const posts = await sanityQuery(`
+        *[_type == "post" && category._ref == "${catId}"] | order(publishedAt desc) {
+          _id, title, slug, publishedAt, excerpt,
+          "authorName": author->name,
+          "catTitle": category->title,
+          "catSlug": category->slug.current,
+          "catId": category->_id,
+          "imgRef": mainImage.asset._ref
+        }
+      `);
+
+      let html = `<div class="section-header"><h2 class="section-title">${catTitle}</h2></div>`;
+
+      if (posts?.length) {
+        html += `<div class="post-grid">${posts.map(p => postCard(p)).join('')}</div>`;
+      } else {
+        html += '<p style="text-align:center;padding:3rem;color:var(--text-muted);">この カテゴリの記事はまだありません。</p>';
+      }
+
+      app.innerHTML = html;
+    }
+
+    // === 検索 ===
+    function doSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (!q) return;
+      searchByKeyword(q);
+    }
+
+    async function searchByKeyword(keyword) {
+      setActiveNav(null);
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="loading">検索中</div>';
+      window.scrollTo(0, 0);
+
+      const posts = await sanityQuery(`
+        *[_type == "post" && (title match "*${keyword}*" || excerpt match "*${keyword}*")] | order(publishedAt desc) {
+          _id, title, slug, publishedAt, excerpt,
+          "authorName": author->name,
+          "catTitle": category->title,
+          "catSlug": category->slug.current,
+          "catId": category->_id,
+          "imgRef": mainImage.asset._ref
+        }
+      `);
+
+      let html = `<div class="search-result-header"><h2>「<span>${keyword}</span>」の検索結果（${posts?.length || 0}件）</h2></div>`;
+
+      if (posts?.length) {
+        html += `<div class="post-grid">${posts.map(p => postCard(p)).join('')}</div>`;
+      } else {
+        html += '<div style="text-align:center;padding:3rem;"><p style="color:var(--text-muted);margin-bottom:1.5rem;">該当する記事が見つかりませんでした。</p><a href="#" onclick="showHome();return false;" style="display:inline-block;padding:0.5rem 1.5rem;background:var(--primary);color:#fff;border-radius:50px;font-size:0.85rem;font-weight:600;">トップに戻る</a></div>';
+      }
+
+      app.innerHTML = html;
+    }
+
+    // === 記事詳細 ===
+    async function showPost(key, type) {
+      setActiveNav(null);
+      const app = document.getElementById('app');
+      app.innerHTML = '<div class="loading">読み込み中</div>';
+      window.scrollTo(0, 0);
+
+      const filter = type === 'id' ? `_id == "${key}"` : `slug.current == "${key}"`;
+      const post = await sanityQuery(`
+        *[_type == "post" && ${filter}][0] {
+          title, publishedAt, body, excerpt,
+          "authorName": author->name,
+          "catTitle": category->title,
+          "catSlug": category->slug.current,
+          "catId": category->_id,
+          "imgRef": mainImage.asset._ref
+        }
+      `);
+
+      // サイドバー用: 同カテゴリ記事
+      const related = post?.catId ? await sanityQuery(`
+        *[_type == "post" && category._ref == "${post.catId}" && slug.current != "${key}"][0...5] {
+          _id, title, slug, "catTitle": category->title, "catSlug": category->slug.current
+        }
+      `) : [];
+
+      if (!post) {
+        app.innerHTML = '<p class="loading" style="animation:none">記事が見つかりません。</p>';
+        return;
+      }
+
+      // SEO: ページタイトル更新
+      document.title = `${post.title} | ねこマガジン`;
+
+      app.innerHTML = `
+        <a href="#" class="back-link" onclick="showHome();return false;">← 記事一覧に戻る</a>
+        <div class="article-wrap">
+          <article class="article-main" itemscope itemtype="https://schema.org/Article">
+            ${imgTag(post.imgRef, 'article-hero', 1000)}
+            <div class="article-content">
+              <span class="cat-label" data-cat="${catSlug(post)}">${post.catTitle || '記事'}</span>
+              <h1 itemprop="headline">${post.title}</h1>
+              <div class="article-meta">
+                <time itemprop="datePublished" datetime="${post.publishedAt || ''}">${fmtDate(post.publishedAt)}</time>
+                <span class="author-name" itemprop="author">${post.authorName || ''}</span>
+              </div>
+              <div class="article-body" itemprop="articleBody">${blocksToHtml(post.body)}</div>
+            </div>
+          </article>
+          <aside class="sidebar">
+            ${related?.length ? `
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">関連記事</h3>
+              <ul class="sidebar-list">
+                ${related.map(r => `<li onclick="showPost('${r.slug?.current || r._id}','${r.slug?.current ? 'slug' : 'id'}')">${r.title}</li>`).join('')}
+              </ul>
+            </div>` : ''}
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">人気記事ランキング</h3>
+              <ul class="sidebar-list">
+                ${(allPosts.length ? allPosts : [{title:'読み込み中...'}]).slice(0, 5).map((p, i) => `
+                  <li ${p.slug ? `onclick="showPost('${p.slug.current}','slug')"` : ''}>
+                    <span class="rank ${i===0?'r1':i===1?'r2':i===2?'r3':''}">${i+1}</span>${p.title}
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="sidebar-block">
+              <h3 class="sidebar-title">カテゴリ</h3>
+              <ul class="sidebar-list">
+                ${allCategories.map(c => `<li onclick="filterByCategory('${c._id}','${c.title}')">${c.title}</li>`).join('')}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    // === 初期化 ===
+    async function init() {
+      await buildNav();
+      await showHome();
+    }
+
+    init();
+  </script>
+</body>
+</html>
